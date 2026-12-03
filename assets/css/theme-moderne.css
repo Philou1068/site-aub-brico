@@ -1,0 +1,55 @@
+/* ==========================================================================
+   THÈME « SOBRE ET MODERNE » (maquette 2) — toute l'apparence est ici.
+   Ébauche pour montrer qu'on peut changer de style sans toucher aux pages.
+   ========================================================================== */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../polices/bricolage-grotesque-normal-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../polices/inter-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../polices/inter-normal-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{
+  --fond:#ffffff; --fond-2:#f3f4f7; --carte:#ffffff; --texte:#1b2233; --doux:#4f586b;
+  --accent:#f5c518; --lien:#14213d; --sur-accent:#14213d; --trait:#e2e5ec;
+  --bouton:#f5c518; --bouton-texte:#14213d; --bouton-2:transparent; --bouton-2-texte:#14213d;
+  --entete-fond:#14213d; --entete-texte:#ffffff; --pied-fond:#14213d; --pied-texte:#ffffff;
+  --police-titre:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --police-corps:"Inter",system-ui,sans-serif;
+  --graisse-titre:700; --rayon:12px;
+}
+.entete{border-bottom:0}
+.entete .bouton.secondaire{color:#fff}
+.menu a:hover,.menu a[aria-current="page"]{border-bottom-color:#f5c518}
+@media (max-width:900px){.menu a{border-bottom-color:#ffffff22}}
+h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 62%,#f5c518 62%)}
+.une{background:var(--fond-2);border-radius:var(--rayon);padding:36px;margin-top:28px}
+.moment{background:#14213d;color:#fff;border:0}
+.moment li{border-top-color:#ffffff33}.moment li span{color:#d5d9e3}
+.credit{background:#fff8d6;border:0;border-left:8px solid #f5c518}
+.credit .chiffre{color:#14213d}
+.atouts li{border-top-color:#14213d}
+.services li::before{background:#f5c518;border-radius:3px;transform:rotate(45deg)}
+.appel{background:#14213d;color:#fff;border:0}.appel p{color:#d5d9e3}
+.appel .bouton.secondaire{color:#fff}
+.carte{box-shadow:0 2px 10px #14213d14}
+@media (max-width:900px){.une{padding:20px}}
+
+.barre-pratique{background:#0e1830;border-top-color:#ffffff22}.barre-pratique a{color:#fff}.barre-pratique span{color:#c9cfdc}.barre-pratique a:hover,.barre-pratique a[aria-current="page"]{border-bottom-color:#f5c518}

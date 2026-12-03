@@ -1,0 +1,354 @@
+/* ==========================================================================
+   AUB'Brico Multiservices — STRUCTURE COMMUNE (ne dépend pas du style choisi)
+   Ce fichier place les éléments (colonnes, marges, tailles de texte, menu,
+   formulaire). Les couleurs, polices et décorations sont dans UN fichier de
+   thème : theme-saisons.css ou theme-moderne.css. Pour changer de style,
+   on change seulement la ligne <link ... theme-xxx.css> dans les pages.
+   ========================================================================== */
+
+/* Valeurs par défaut, remplacées par le thème */
+:root{
+  --fond:#ffffff; --fond-2:#f3f4f6; --carte:#ffffff; --texte:#1b1f24; --doux:#4b5563;
+  --accent:#1f4e79; --lien:#1f4e79; --sur-accent:#ffffff; --trait:#d9dde3;
+  --bouton:#1f4e79; --bouton-texte:#ffffff; --bouton-2:transparent; --bouton-2-texte:#1f4e79;
+  --entete-fond:var(--fond); --entete-texte:var(--texte);
+  --pied-fond:var(--fond-2); --pied-texte:var(--texte);
+  --police-titre:Georgia, serif; --police-corps:system-ui, sans-serif;
+  --graisse-titre:700; --rayon:6px; --largeur:1160px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+/* Texte grand pour des visiteurs âgés : 18 px minimum */
+body{margin:0;background:var(--fond);color:var(--texte);font:18px/1.65 var(--police-corps)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lien);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--police-titre);font-weight:var(--graisse-titre);line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:clamp(21px,2.2vw,26px)}
+p{margin:0 0 1em}
+ul{padding-left:1.2em}
+.wrap{max-width:var(--largeur);margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.visuellement-cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.aller-contenu{position:absolute;left:-9999px}
+.aller-contenu:focus{left:16px;top:8px;z-index:100;background:var(--carte);padding:8px 14px}
+
+/* Bandeau « version de test » */
+.bandeau-test{background:#222;color:#fff;font-size:14px;line-height:1.4;padding:6px 16px;text-align:center}
+.bandeau-test a,.bandeau-test button{color:#fff}
+.bandeau-test button{font:inherit;background:none;border:1px solid #fff8;border-radius:99px;padding:2px 10px;margin:2px;cursor:pointer}
+.bandeau-test button[aria-pressed="true"]{background:#fff;color:#222}
+
+/* ---------- En-tête ---------- */
+.entete{position:sticky;top:0;z-index:30;background:var(--entete-fond);color:var(--entete-texte);border-bottom:1px solid var(--trait)}
+.entete .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.marque{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;line-height:1.05}
+.marque img{width:44px;height:44px;object-fit:contain}
+.marque b{white-space:nowrap;font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:22px;display:block}
+.marque small{font-size:14px;opacity:.85}
+.menu{margin-left:auto;flex:none}
+.menu ul{flex-wrap:nowrap}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 18px}
+.menu a{color:inherit;text-decoration:none;font-size:17px;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--accent)}
+.actions{display:flex;gap:10px;align-items:center}
+
+/* Boutons : au moins 48 px de haut, faciles à toucher */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:var(--rayon);
+  font:600 17px/1.2 var(--police-corps);text-decoration:none;cursor:pointer;border:2px solid var(--bouton);background:var(--bouton);color:var(--bouton-texte);white-space:nowrap}
+.bouton:hover{filter:brightness(1.08)}
+.bouton.secondaire{background:var(--bouton-2);color:var(--bouton-2-texte);border-color:currentColor}
+.bouton svg{width:18px;height:18px;flex:none}
+.devis-court{display:none}
+.bouton.petit{min-height:44px;padding:8px 14px;font-size:16px}
+
+/* ---------- Contenu ---------- */
+main{display:block}
+section{padding-block:56px}
+.chapeau{font-size:clamp(19px,2vw,21px);color:var(--doux);max-width:38em}
+.titre-page{padding-block:44px 8px}
+.fil{font-size:15px;color:var(--doux);margin-bottom:10px}
+.fil a{color:inherit}
+
+/* Accroche de l'accueil */
+.une{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding-block:40px 56px}
+.une figure{margin:0}
+.une img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rayon)}
+.une figcaption,.legende{font-size:15px;color:var(--doux);margin-top:8px}
+.saison-mot{display:none}
+.une .actions{margin-top:22px;flex-wrap:wrap}
+
+/* « En ce moment » */
+.moment{background:var(--carte);border-radius:var(--rayon);padding:30px;display:grid;grid-template-columns:1fr 2fr;gap:30px;border:1px solid var(--trait)}
+.moment h2{font-size:clamp(26px,3vw,34px);margin:0}
+.moment ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.moment li{padding-top:10px;border-top:2px solid var(--trait)}
+.moment li b{display:block}
+.moment li span{color:var(--doux);font-size:16px}
+
+/* Cartes des deux métiers */
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);overflow:hidden;display:flex;flex-direction:column}
+.carte img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.carte div{padding:22px 24px 26px}
+.carte p{color:var(--doux)}
+.lien-fort{font-weight:600;color:var(--lien)}
+
+/* Encadré crédit d'impôt */
+.credit{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-left:6px solid var(--accent);border-radius:var(--rayon);padding:28px 30px}
+.credit .chiffre{font-family:var(--police-titre);font-size:clamp(64px,9vw,110px);line-height:.9;color:var(--accent);font-weight:var(--graisse-titre)}
+.credit h2,.credit h3{font-size:clamp(21px,2.2vw,25px);margin-bottom:8px}
+.credit p:last-child{margin:0;font-size:16px;color:var(--doux)}
+
+/* Pourquoi me faire confiance */
+.atouts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.atouts li{padding-top:14px;border-top:3px solid var(--accent)}
+.atouts b{display:block;font-size:19px;margin-bottom:4px}
+.atouts span{color:var(--doux)}
+
+/* Réalisations (accueil) */
+.real{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.liste-real{list-style:none;margin:0;padding:0}
+.liste-real li{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--trait)}
+.liste-real img{aspect-ratio:4/3;object-fit:cover;width:120px;border-radius:calc(var(--rayon)/2)}
+
+/* Avant / après : sans JavaScript, les deux photos côte à côte ;
+   avec JavaScript, un curseur à faire glisser */
+.avap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.avap figure{margin:0;position:relative}
+.avap img{width:100%;aspect-ratio:2.14/1;object-fit:cover;border-radius:calc(var(--rayon)/2)}
+.avap figcaption{position:absolute;left:8px;top:8px;background:#000b;color:#fff;font-size:14px;padding:2px 8px;border-radius:4px}
+.avap.curseur{display:block;position:relative;aspect-ratio:2.14/1;touch-action:pan-y;user-select:none}
+.avap.curseur figure{position:absolute;inset:0}
+.avap.curseur img{height:100%;aspect-ratio:auto}
+.avap.curseur figure+figure{clip-path:inset(0 0 0 50%)}
+.avap.curseur figure+figure figcaption{left:auto;right:8px}
+.avap .poignee{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;pointer-events:none}
+.avap .poignee::after{content:"⇆";position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;font-size:20px;border:2px solid #fff}
+.avap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* Avis */
+.avis{text-align:center;max-width:820px;margin:0 auto}
+.avis blockquote{font-family:var(--police-titre);font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 12px}
+.avis cite{font-style:normal;color:var(--doux)}
+
+/* Listes de services */
+.colonnes{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.services{list-style:none;padding:0;margin:0}
+.services li{padding:10px 0 10px 30px;border-bottom:1px solid var(--trait);position:relative}
+.services li::before{content:"";position:absolute;left:4px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:26px 28px}
+.note{font-size:16px;color:var(--doux);border-left:3px solid var(--trait);padding-left:14px;margin-top:16px}
+.etiquette{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--fond-2);color:var(--texte);margin-bottom:10px}
+
+/* Galeries : les photos gardent leur forme (portrait ou paysage) */
+.galerie{columns:3 240px;column-gap:12px}
+.galerie a,.galerie figure{display:block;break-inside:avoid;margin:0 0 12px}
+.galerie img{width:100%;border-radius:calc(var(--rayon)/2)}
+.galerie figcaption{font-size:15px;color:var(--doux);margin-top:4px}
+.galerie.composee{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px}
+.galerie.composee figure{margin:0}
+.galerie.composee figure:first-child{grid-column:1/-1}
+.chantier{padding-block:30px;border-top:1px solid var(--trait)}
+.chantier h3{margin-bottom:4px}
+
+/* Appel en bas des pages de service et de contact */
+.appel{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:30px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.appel h2{font-size:clamp(24px,2.8vw,30px);margin:0 0 4px}
+.appel p{margin:0;color:var(--doux)}
+.appel .actions{flex-wrap:wrap}
+
+/* Qui suis-je */
+.portrait{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
+.portrait img{border-radius:var(--rayon);width:100%}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.coordonnees{list-style:none;padding:0;margin:0 0 20px}
+.coordonnees li{padding:12px 0;border-bottom:1px solid var(--trait)}
+.coordonnees b{display:block;font-size:15px;color:var(--doux);font-weight:600}
+.gros-tel{font-size:clamp(26px,3vw,32px);font-weight:700;text-decoration:none;color:var(--texte)}
+form .champ{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;color:#1b1f24}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{min-height:150px;resize:vertical}
+.aide{font-size:15px;color:var(--doux);font-weight:400}
+/* Anti-spam : case invisible pour les humains, que les robots remplissent */
+.pot-de-miel{position:absolute!important;left:-5000px;width:1px;height:1px;overflow:hidden}
+.mention-rgpd{font-size:15px;color:var(--doux);margin-top:14px}
+
+/* Textes longs (mentions légales) */
+.texte-long>*{max-width:46em}
+.texte-long h2{font-size:clamp(23px,2.6vw,28px);margin-top:1.6em}
+.a-completer{background:#fff3c4;color:#4a3b00;padding:0 4px;border-radius:3px}
+
+/* ---------- Pied de page ---------- */
+.pied{background:var(--pied-fond);color:var(--pied-texte);margin-top:56px;padding-block:36px;font-size:16px}
+.pied .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.pied a{color:inherit}
+.pied ul{list-style:none;padding:0;margin:0}
+.pied li{margin-bottom:6px}
+.pied .bas{grid-column:1/-1;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:16px;font-size:15px;opacity:.9}
+
+/* Écrans moyens : on allège l'en-tête */
+/* Le numéro est en grand plus bas dans les pages : dans l'en-tête, « Appeler » suffit */
+.entete .tel-texte,.marque small{display:none}
+@media (max-width:1300px){ .menu ul{gap:4px 14px} .menu a{font-size:16px} }
+/* Tablette et téléphone : menu replié derrière « Menu » */
+@media (max-width:1180px){
+  .entete .wrap{flex-wrap:wrap;gap:6px 10px;padding-block:8px;min-height:0}
+  .actions.entete-actions{margin-left:auto}
+  .menu{order:3;width:100%;margin:0}
+  .menu summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary::before{content:"☰";font-size:22px}
+  .menu ul{flex-direction:column;gap:0;padding-bottom:8px}
+  .menu a{display:block;padding:12px 4px;border-bottom:1px solid var(--trait);font-size:18px}
+}
+@media (max-width:600px){
+  .entete{position:static}
+  .marque{min-width:0;flex:0 1 auto}
+  .marque b{font-size:18px;white-space:normal;max-width:6.5em}.marque img{width:36px;height:36px}
+  .bouton.petit{padding:8px 11px;gap:6px}
+  .actions.entete-actions{gap:6px}
+  .actions.entete-actions .devis-texte{display:none}
+  .actions.entete-actions .devis-court{display:inline}
+}
+
+
+/* ---------- Ajouts du 30/11 (après-midi) ---------- */
+/* Disponibilités */
+.dispo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:17px;background:var(--carte);border:1px solid var(--trait);border-radius:99px;padding:8px 16px;margin:18px 0 0}
+.dispo .pastille{width:10px;height:10px;border-radius:50%;background:#2e8b3d;box-shadow:0 0 0 4px #2e8b3d33;flex:none}
+.contact .dispo{margin:0 0 16px}
+/* Photo par WhatsApp / SMS */
+.photo-ligne{flex-basis:100%;margin:0;font-size:16px;color:var(--doux);display:flex;gap:8px;align-items:flex-start}
+.photo-ligne svg,.photo-bloc h2 svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.photo-bloc{margin-top:22px;padding:22px;border:2px dashed var(--trait);border-radius:var(--rayon)}
+.photo-bloc h2{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.4vw,26px);margin-bottom:6px}
+.photo-bloc .actions{flex-wrap:wrap;margin:10px 0 6px}
+/* Calculette du crédit d'impôt */
+.calculette{grid-column:1/-1;border-top:1px solid var(--trait);padding-top:20px;margin-top:6px}
+.calculette h3{font-size:clamp(20px,2vw,23px)}
+.calc-champs{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+select{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;color:#1b1f24;min-height:52px}
+.calc-resultat{font-size:19px;margin:16px 0 8px;padding:14px 18px;background:var(--fond-2);border-radius:var(--rayon)}
+.calc-resultat b{font-size:1.15em}
+.credit .calc-note{font-size:15px;color:var(--doux);margin:0}
+/* Avis Google */
+.avis-google{margin-top:22px;font-size:17px}
+/* Conseil du mois : seul celui du mois en cours s'affiche (décembre sans JavaScript) */
+.conseil{display:none;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);overflow:hidden}
+.conseil.actif{display:block}
+.conseil.actif.avec-photo{display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
+.conseil img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.conseil>div{padding:26px 30px}
+.conseil-sur{font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--lien);margin-bottom:6px}
+.conseil h2{font-size:clamp(24px,2.8vw,32px)}
+.conseil-carte h3{font-size:clamp(21px,2.2vw,25px)}
+.conseil-saison{margin-top:36px}
+.liste-conseils{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.conseil-carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);overflow:hidden;scroll-margin-top:100px}
+.conseil-carte img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.conseil-carte>div{padding:18px 22px}
+.conseil-carte p:last-child{margin:0}
+/* Entretien à l'année */
+.annee-bloc{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:30px}
+.annee{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.annee li{padding:16px 0 0;border-top:3px solid var(--accent)}
+.annee b{display:block;font-size:19px;margin-bottom:4px}
+.annee span{color:var(--doux);font-size:16px}
+@media (max-width:900px){
+  .calc-champs,.liste-conseils{grid-template-columns:1fr}
+  .conseil.actif.avec-photo{grid-template-columns:1fr}.conseil>div{padding:20px 22px}
+  .annee{grid-template-columns:1fr 1fr}
+  .annee-bloc{padding:22px}
+  .dispo{border-radius:var(--rayon)}
+}
+
+/* Deuxième barre « Infos pratiques » sous le menu (ordinateur seulement) */
+.barre-pratique{background:var(--fond-2);border-top:1px solid var(--trait);font-size:15px}
+.barre-pratique .wrap{display:flex;align-items:center;gap:6px 24px;min-height:40px;flex-wrap:wrap;justify-content:flex-end}
+.barre-pratique span{color:var(--doux);font-weight:600}
+.barre-pratique a{color:var(--texte);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.barre-pratique a:hover,.barre-pratique a[aria-current="page"]{border-bottom-color:var(--accent)}
+@media (max-width:1180px){.barre-pratique{display:none}}
+
+/* Infos pratiques de l'accueil : 4 cases */
+.pratique{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pratique a{display:flex;flex-direction:column;gap:4px;height:100%;padding:20px;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);text-decoration:none;color:var(--texte);min-height:48px}
+.pratique a:hover{border-color:var(--accent)}
+.pratique b{font-size:19px}
+.pratique span:not(.pratique-icone){color:var(--doux);font-size:16px}
+.pratique-icone{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;font-weight:700;font-size:22px;margin-bottom:8px}
+.pratique-icone svg{width:22px;height:22px}
+/* Menu : les pages pratiques n'apparaissent que dans le menu replié */
+.menu-plus{display:none}
+@media (max-width:1180px){ .menu-plus{display:block} .menu-plus.premier{margin-top:10px;border-top:2px solid var(--trait)} .menu-plus a{font-size:16px} }
+@media (max-width:900px){ .pratique{grid-template-columns:1fr 1fr;gap:10px} .pratique a{padding:16px} }
+
+/* Étapes, communes, questions fréquentes */
+.etapes{counter-reset:e;list-style:none;padding:0;margin:0}
+.etapes li{counter-increment:e;position:relative;padding:12px 0 12px 56px;border-bottom:1px solid var(--trait)}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;font-weight:700}
+.etapes b{display:inline}
+.communes{list-style:none;padding:0;margin:0;columns:2 180px;column-gap:24px}
+.communes li{padding:6px 0;border-bottom:1px solid var(--trait);break-inside:avoid}
+.faq details{border-bottom:1px solid var(--trait)}
+.faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 36px 16px 0;position:relative;list-style:none;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--lien)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--doux)}
+
+/* Visionneuse de photos (fenêtre par-dessus la page) */
+.visionneuse{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+.visionneuse::backdrop{background:#000d}
+.visionneuse figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 20px}
+.visionneuse img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:4px}
+.visionneuse figcaption{color:#fff;font-size:17px;margin-top:10px;text-align:center}
+.visionneuse button{position:absolute;background:#fff;color:#111;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.visionneuse .fermer{top:12px;right:12px}
+.visionneuse .prec{left:10px;top:50%;transform:translateY(-50%)}
+.visionneuse .suiv{right:10px;top:50%;transform:translateY(-50%)}
+@media (max-width:600px){.visionneuse figure{padding:64px 8px 76px}.visionneuse .prec,.visionneuse .suiv{top:auto;bottom:14px;transform:none}.visionneuse .prec{left:calc(50% - 60px)}.visionneuse .suiv{right:calc(50% - 60px)}}
+
+/* ---------- Téléphone ---------- */
+@media (max-width:900px){
+  .une,.real,.colonnes,.portrait,.contact,.cartes{grid-template-columns:1fr;gap:24px}
+  .une{padding-block:24px 36px}
+  .moment{grid-template-columns:1fr;padding:22px;gap:14px}
+  .moment ul{grid-template-columns:1fr}
+  .credit{grid-template-columns:1fr;gap:6px;padding:22px}
+  .atouts{grid-template-columns:1fr}
+  section{padding-block:40px}
+  .pied .wrap{grid-template-columns:1fr}
+  .galerie{columns:2;column-gap:8px}.galerie figure{margin-bottom:8px}
+  .appel{padding:22px}
+  .appel .actions,.appel .bouton{width:100%}
+}
+/* Sans JavaScript, le menu se replie derrière « Menu » ; avec, il est toujours ouvert sur grand écran */
+.menu summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+@media (min-width:1181px){ .menu[open] summary{display:none} }
+@media (max-width:420px){ .entete-actions .bouton svg{display:none} .marque{gap:8px} .marque img{width:32px;height:32px} }
+@media (max-width:350px){ .marque img{display:none} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.entete,.bandeau-test,.pied,.appel{display:none}}
+
+/* 01/12 : avis clients, logos professionnels */
+.avis-liste{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.avis-liste li{background:var(--fond-2);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.avis-liste blockquote{margin:0;font-size:17px;flex:1}
+.avis-liste cite{font-style:normal;font-weight:600}
+.etoiles{margin:0;color:#d49a00;letter-spacing:2px;font-size:18px}
+.logos-pro{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:8px 12px}
+.logos-pro img{height:72px;width:auto}
+.pied-logos{margin-top:14px}
+section[id]{scroll-margin-top:150px}
+.lien-fb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;flex:0 0 auto}
+.lien-fb:hover{filter:brightness(1.1)}
+.pied a svg{vertical-align:-5px;margin-right:4px}

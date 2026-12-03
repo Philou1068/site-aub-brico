@@ -1,0 +1,102 @@
+/* ==========================================================================
+   THÈME « LES SAISONS » (maquette 4) — toute l'apparence est ici.
+   Couleurs, polices, décorations, symbole de la saison.
+   La saison est choisie par le site selon le mois (attribut data-saison).
+   ========================================================================== */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../polices/instrument-serif-italic-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../polices/instrument-serif-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../polices/work-sans-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../polices/work-sans-normal-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{
+  --police-titre:"Instrument Serif", Georgia, serif; --police-corps:"Work Sans", system-ui, sans-serif;
+  --graisse-titre:400; --rayon:2px;
+  --carte:#ffffff; --sur-accent:#ffffff;
+}
+/* Hiver (par défaut) */
+body{--fond:#eef2f5;--fond-2:#dfe7ee;--texte:#1d2a36;--doux:#4e5c68;--accent:#3d6c8f;--lien:#2f5a7a;--trait:#cfdbe5;--symbole:url(../img/saisons/hiver.svg)}
+body[data-saison="printemps"]{--fond:#f3f6ec;--fond-2:#e1ebcf;--texte:#20301c;--doux:#4d5b45;--accent:#5c8a2e;--lien:#3f6a1b;--trait:#d6e2c2;--symbole:url(../img/saisons/printemps.svg)}
+body[data-saison="ete"]{--fond:#fbf6e6;--fond-2:#f5e5b3;--texte:#2c2614;--doux:#5e5438;--accent:#c98a0b;--lien:#7f5600;--trait:#eddcac;--symbole:url(../img/saisons/ete.svg)}
+body[data-saison="automne"]{--fond:#f6efe8;--fond-2:#f0d9c6;--texte:#2e1f17;--doux:#5f4d42;--accent:#a8501f;--lien:#8f3f12;--trait:#e8d3c2;--symbole:url(../img/saisons/automne.svg)}
+body{--bouton:var(--texte);--bouton-texte:var(--fond);--bouton-2-texte:var(--texte);--pied-fond:var(--texte);--pied-texte:var(--fond);transition:background .6s,color .6s}
+/* L'été : l'accent jaune n'est pas assez foncé pour du texte sur fond clair */
+body[data-saison="ete"] .credit .chiffre{color:#a26f05}
+
+h1,h2,h3{letter-spacing:-.005em}
+h1 em,h2 em{color:var(--accent)}
+.marque b{font-size:26px;font-weight:400}
+@media (max-width:600px){.marque b{font-size:20px;line-height:1}}
+.marque small{font-style:italic}
+.entete{background:color-mix(in srgb,var(--fond) 94%,transparent);backdrop-filter:blur(6px)}
+.menu a{color:var(--doux)}
+.menu a[aria-current="page"]{color:var(--texte)}
+.bouton{border-radius:99px}
+.bouton.appeler{background:transparent;color:var(--texte);border-color:var(--accent)}
+
+/* Mise en page « magazine » de l'accueil */
+.une .date{font-size:14px;text-transform:uppercase;letter-spacing:.16em;color:var(--lien);font-weight:600;margin:0 0 4px}
+.saison-mot{display:flex;align-items:center;gap:.12em;font-family:var(--police-titre);font-style:italic;font-size:clamp(76px,12vw,150px);line-height:.9;color:var(--accent);margin:0 0 14px;padding-top:.12em}
+.une img{aspect-ratio:4/5;border-radius:2px}
+.une figcaption{font-style:italic}
+
+/* Le petit symbole de la saison : flocon, bourgeon, fleur ouverte, feuille morte */
+.symbole{display:inline-block;width:.6em;height:.6em;background:var(--symbole) center/contain no-repeat;flex:none;transform:rotate(-8deg);animation:balance 6s ease-in-out infinite}
+.saison-mot .symbole{width:.48em;height:.48em}
+@keyframes balance{50%{transform:rotate(8deg)}}
+.moment h2 .symbole{width:.9em;height:.9em;vertical-align:-.12em;margin-right:.2em}
+.services li::before{width:18px;height:18px;top:15px;left:0;border-radius:0;background:var(--symbole) center/contain no-repeat}
+.pied .symbole{width:22px;height:22px;vertical-align:-4px;margin-right:6px;animation:none}
+.titre-page h1::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.25em;vertical-align:.05em;background:var(--symbole) center/contain no-repeat}
+
+.moment{border:0;border-top:4px solid var(--accent)}
+.credit{border:0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:transparent;padding-inline:0;border-radius:0}
+.carte{border:0;background:transparent}
+.carte div{padding:16px 0 0}
+.carte h3{font-size:30px}
+.avis blockquote{font-style:italic}
+.appel{border-top:4px solid var(--accent)}
+.pied{margin-top:64px}
+@media (prefers-reduced-motion:reduce){.symbole{animation:none}}
+
+/* Saisons : chaque colonne de l'entretien à l'année porte son symbole */
+.annee li{border-top-color:var(--trait)}
+.annee li b::before,.conseil-carte .conseil-sur::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-4px;background:center/contain no-repeat}
+.annee .s-hiver b::before,.s-hiver .conseil-sur::before{background-image:url(../img/saisons/hiver.svg)}
+.annee .s-printemps b::before,.s-printemps .conseil-sur::before{background-image:url(../img/saisons/printemps.svg)}
+.annee .s-ete b::before,.s-ete .conseil-sur::before{background-image:url(../img/saisons/ete.svg)}
+.annee .s-automne b::before,.s-automne .conseil-sur::before{background-image:url(../img/saisons/automne.svg)}
+.conseil .conseil-sur::before,.conseil-saison::before{content:"";display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-4px;background:center/contain no-repeat}
+.conseil-saison::before{width:.8em;height:.8em;vertical-align:-.05em}
+.s-hiver .conseil-saison::before,.conseil.s-hiver .conseil-sur::before{background-image:url(../img/saisons/hiver.svg)}
+.s-printemps .conseil-saison::before,.conseil.s-printemps .conseil-sur::before{background-image:url(../img/saisons/printemps.svg)}
+.s-ete .conseil-saison::before,.conseil.s-ete .conseil-sur::before{background-image:url(../img/saisons/ete.svg)}
+.s-automne .conseil-saison::before,.conseil.s-automne .conseil-sur::before{background-image:url(../img/saisons/automne.svg)}
+.conseil-carte .conseil-sur::before{display:none}
+.annee-bloc,.conseil{border:0;border-top:4px solid var(--accent)}
