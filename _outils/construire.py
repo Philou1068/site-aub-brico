@@ -9,6 +9,19 @@ import os, re, sys
 from PIL import Image
 
 SITE = sys.argv[1]
+# Mise en ligne : MISE_EN_LIGNE=1 python3 _outils/construire.py . -> sans bandeau de test, ouvert aux moteurs, robots.txt + CNAME
+MISE_EN_LIGNE = os.environ.get("MISE_EN_LIGNE") == "1"
+DOMAINE = "www.aub-brico-multiservices.fr"
+WEB3FORMS_CLE = ""  # clé « Access Key » de Web3Forms (créée avec le Gmail de Philippe, tâche T13) ; vide = formulaire de démonstration
+BANDEAU = "" if MISE_EN_LIGNE else '''<div class="bandeau-test">Version de test du 1er décembre 2026, non publiée : textes et photos à valider par Philippe.
+  <span id="demo-test" hidden> · Style : <button type="button" data-theme="saisons">Les saisons</button><button type="button" data-theme="moderne">Sobre et moderne</button>
+  · Saison : <button type="button" data-voir-saison="hiver">Hiver</button><button type="button" data-voir-saison="printemps">Printemps</button><button type="button" data-voir-saison="ete">Été</button><button type="button" data-voir-saison="automne">Automne</button></span>
+</div>'''
+FORM_DEBUT = (f'<form action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="{WEB3FORMS_CLE}">'
+              f'<input type="hidden" name="subject" value="Demande de devis depuis le site"><input type="hidden" name="from_name" value="Site AUB\'Brico Multiservices">'
+              f'<input type="hidden" name="redirect" value="https://{DOMAINE}/merci.html">') if WEB3FORMS_CLE else '<form action="merci.html" method="get">'
+POT_NOM = "botcheck" if WEB3FORMS_CLE else "site_web"
+ROBOTS_META = "" if MISE_EN_LIGNE else '<!-- VERSION DE TEST : à retirer le jour de la mise en ligne -->\n<meta name="robots" content="noindex, nofollow">\n'
 TEL, TEL_LIEN = "06 73 84 60 69", "tel:+33673846069"
 # Une seule phrase à changer pour les disponibilités (affichée sur l'accueil et sur Contact)
 FACEBOOK = 'https://www.facebook.com/share/19KHFTnawe/'
@@ -136,9 +149,7 @@ def page(fichier, titre, description, corps, actif=None, racine="", extra_tete="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
 <meta name="description" content="{description}">
-<!-- VERSION DE TEST : à retirer le jour de la mise en ligne -->
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="{r}assets/img/embleme-64.png">
+{ROBOTS_META}<link rel="icon" href="{r}assets/img/embleme-64.png">
 <link rel="apple-touch-icon" href="{r}assets/img/icone-180.png">
 <!-- Aperçu quand on partage le lien (SMS, Facebook, WhatsApp) -->
 <meta property="og:type" content="website">
@@ -154,10 +165,7 @@ def page(fichier, titre, description, corps, actif=None, racine="", extra_tete="
 {extra_tete}</head>
 <body data-saison="hiver">
 <a class="aller-contenu" href="#contenu">Aller au contenu</a>
-<div class="bandeau-test">Version de test du 1er décembre 2026, non publiée : textes et photos à valider par Philippe.
-  <span id="demo-test" hidden> · Style : <button type="button" data-theme="saisons">Les saisons</button><button type="button" data-theme="moderne">Sobre et moderne</button>
-  · Saison : <button type="button" data-voir-saison="hiver">Hiver</button><button type="button" data-voir-saison="printemps">Printemps</button><button type="button" data-voir-saison="ete">Été</button><button type="button" data-voir-saison="automne">Automne</button></span>
-</div>
+{BANDEAU}
 <header class="entete">
   <div class="wrap">
     <a class="marque" href="{r}index.html"><img src="{r}assets/img/embleme-96.png" alt="" width="44" height="44"><span><b>AUB'Brico Multiservices</b><small>Philippe Noble · Jardin et travaux intérieurs</small></span></a>
@@ -538,12 +546,12 @@ f'''<div class="wrap titre-page">
       <!-- VERSION DE TEST : ce formulaire n'envoie rien.
            À la mise en ligne, « action » pointera vers le service de formulaire choisi (tâche T13 : Web3Forms, Formspree…),
            qui transmet le message par e-mail à Philippe. La case « pot-de-miel » ci-dessous piège les robots. -->
-      <form action="merci.html" method="get">
+      {FORM_DEBUT}
         <div class="champ"><label for="nom">Votre nom <span class="aide">(obligatoire)</span></label><input id="nom" name="nom" autocomplete="name" required></div>
         <div class="champ"><label for="tel">Votre téléphone <span class="aide">(obligatoire)</span></label><input id="tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>
         <div class="champ"><label for="email">Votre e-mail <span class="aide">(si vous préférez une réponse écrite)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
         <div class="champ"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Par exemple : une haie de 20 m à tailler à Rosières"></textarea></div>
-        <div class="pot-de-miel" aria-hidden="true"><label for="site_web">Ne pas remplir cette case</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <div class="pot-de-miel" aria-hidden="true"><label for="site_web">Ne pas remplir cette case</label><input id="site_web" name="{POT_NOM}" tabindex="-1" autocomplete="off"></div>
         <button class="bouton" type="submit" style="width:100%">Envoyer ma demande</button>
         <p class="mention-rgpd">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni utilisées pour de la publicité. En savoir plus : <a href="mentions-legales.html#donnees">mentions légales et données personnelles</a>.</p>
       </form>
@@ -555,7 +563,7 @@ f'''<div class="wrap titre-page">
 page("merci.html", "Message envoyé – AUB'Brico Multiservices", "Votre demande a bien été envoyée.",
 f'''<div class="wrap titre-page"><h1>Merci, votre demande est envoyée</h1>
 <p class="chapeau">Je vous rappelle dès que possible. Pour une demande urgente, appelez-moi au <a href="{TEL_LIEN}">{TEL}</a>.</p>
-<p class="note"><span class="a-completer">[Version de test : en réalité, rien n'a été envoyé.]</span></p>
+{"" if WEB3FORMS_CLE else '<p class="note"><span class="a-completer">[Version de test : en réalité, rien n\'a été envoyé.]</span></p>'}
 <p><a class="bouton secondaire" href="index.html">Revenir à l'accueil</a></p></div>''')
 
 # ---------------------------------------------------------------- 7. Mentions légales
@@ -767,4 +775,8 @@ f"""<div class="wrap titre-page">
 </section>
 """, extra_tete=f'<script type="application/ld+json">{FAQ_JSON}</script>\n')
 
-print("Pages fabriquées dans", SITE)
+if MISE_EN_LIGNE:
+    open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAINE}/sitemap.xml\n")
+    open(os.path.join(SITE, "CNAME"), "w").write(DOMAINE + "\n")
+    if not WEB3FORMS_CLE: print("ATTENTION : WEB3FORMS_CLE est vide, le formulaire n'envoie rien.")
+print("Pages fabriquées dans", SITE, "(mise en ligne)" if MISE_EN_LIGNE else "(version de test)")
