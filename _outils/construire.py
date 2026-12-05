@@ -27,8 +27,8 @@ TEL, TEL_LIEN = "06 73 84 60 69", "tel:+33673846069"
 FACEBOOK = 'https://www.facebook.com/share/19KHFTnawe/'
 ICONE_FB = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg>'
 DISPO = ''  # retiré le 03/12 (Philippe juge lui-même au téléphone)
-WHATSAPP = "https://wa.me/33673846069?text=" + "Bonjour%20Philippe%2C%20voici%20une%20photo%20pour%20un%20devis%20%3A%20"
-SMS = "sms:+33673846069?&body=Bonjour%20Philippe%2C%20voici%20une%20photo%20pour%20un%20devis%20%3A%20"
+WHATSAPP = "https://wa.me/33673846069?text=" + "Bonjour%20Monsieur%20Noble%2C%20voici%20une%20photo%20pour%20un%20devis%20%3A%20"
+SMS = "sms:+33673846069?&body=Bonjour%20Monsieur%20Noble%2C%20voici%20une%20photo%20pour%20un%20devis%20%3A%20"
 # Philippe ne cherche pas d'avis Google (01/12) : les liens mènent aux avis de ses clients sur l'accueil
 AVIS = "index.html#avis"
 AVIS_GOOGLE = "https://g.page/r/CeiAS1CyqzwJEBM/review"

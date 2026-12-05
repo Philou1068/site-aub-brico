@@ -362,3 +362,20 @@ section[id]{scroll-margin-top:150px}
 .autres-saisons button[aria-pressed="true"] i{filter:brightness(0) invert(1)}
 .moment .autres-saisons{grid-column:1/-1}
 .avis-google{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+/* 05/12 : boutons de saison en 2 x 2 sur téléphone, une ligne sur ordinateur */
+.autres-saisons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.autres-saisons span{grid-column:1/-1;margin:0 0 2px}
+.autres-saisons button{justify-content:center}
+@media (min-width:700px){.autres-saisons{grid-template-columns:auto repeat(4,auto);justify-content:start}.autres-saisons span{grid-column:auto}}
+/* 05/12 : en-tête téléphone, logo 2x plus gros et boutons en colonne à droite */
+@media (max-width:600px){
+  .entete .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px}
+  .entete .marque{gap:12px}
+  .entete .marque img{display:block;width:72px;height:72px}
+  .entete .marque b{font-size:24px;max-width:7em;line-height:1.05}
+  .actions.entete-actions{flex-direction:column;align-items:stretch;gap:6px;margin:0}
+  .actions.entete-actions .bouton{justify-content:center;min-width:104px}
+  .actions.entete-actions .lien-fb{width:auto;height:40px;border-radius:999px}
+  .entete .menu{grid-column:1/-1}
+}
+.avis-google .bouton{white-space:normal;text-align:center;max-width:100%}
