@@ -13,14 +13,12 @@ SITE = sys.argv[1]
 MISE_EN_LIGNE = os.environ.get("MISE_EN_LIGNE") == "1"
 DOMAINE = "www.aub-brico-multiservices.fr"
 WEB3FORMS_CLE = ""  # clé « Access Key » de Web3Forms (créée avec le Gmail de Philippe, tâche T13) ; vide = formulaire de démonstration
-BANDEAU = "" if MISE_EN_LIGNE else '''<div class="bandeau-test">Version de test du 1er décembre 2026, non publiée : textes et photos à valider par Philippe.
-  <span id="demo-test" hidden> · Style : <button type="button" data-theme="saisons">Les saisons</button><button type="button" data-theme="moderne">Sobre et moderne</button>
-  · Saison : <button type="button" data-voir-saison="hiver">Hiver</button><button type="button" data-voir-saison="printemps">Printemps</button><button type="button" data-voir-saison="ete">Été</button><button type="button" data-voir-saison="automne">Automne</button></span>
-</div>'''
+BANDEAU = ""  # bandeau de test retiré le 05/12 (les boutons de saison sont sur l'accueil)
 FORM_DEBUT = (f'<form action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="{WEB3FORMS_CLE}">'
               f'<input type="hidden" name="subject" value="Demande de devis depuis le site"><input type="hidden" name="from_name" value="Site AUB\'Brico Multiservices">'
               f'<input type="hidden" name="redirect" value="https://{DOMAINE}/merci.html">') if WEB3FORMS_CLE else '<form action="merci.html" method="get">'
 POT_NOM = "botcheck" if WEB3FORMS_CLE else "site_web"
+COMPTEUR = '<script data-goatcounter="https://aub-brico.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n' if MISE_EN_LIGNE else ""  # compteur de visites sans cookie (compte de Philippe)
 ROBOTS_META = "" if MISE_EN_LIGNE else '<!-- VERSION DE TEST : à retirer le jour de la mise en ligne -->\n<meta name="robots" content="noindex, nofollow">\n'
 TEL, TEL_LIEN = "06 73 84 60 69", "tel:+33673846069"
 # Une seule phrase à changer pour les disponibilités (affichée sur l'accueil et sur Contact)
@@ -150,7 +148,7 @@ def page(fichier, titre, description, corps, actif=None, racine="", extra_tete="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
 <meta name="description" content="{description}">
-{ROBOTS_META}<link rel="icon" href="{r}assets/img/embleme-64.png">
+{ROBOTS_META}{COMPTEUR}<link rel="icon" href="{r}assets/img/embleme-64.png">
 <link rel="apple-touch-icon" href="{r}assets/img/icone-180.png">
 <!-- Aperçu quand on partage le lien (SMS, Facebook, WhatsApp) -->
 <meta property="og:type" content="website">
@@ -590,6 +588,7 @@ Téléphone : {TEL} · E-mail : {EMAIL}<br>Directeur de la publication : Philipp
 <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à {EMAIL} ou par courrier à l'adresse ci-dessus. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
 <h2>Cookies</h2>
 <p>Ce site ne dépose aucun cookie : ni publicité, ni mesure d'audience qui vous suit. Les polices de caractères sont hébergées avec le site, sans appel à un service extérieur.</p>
+<p>Pour savoir combien de personnes consultent le site et quelles pages, j'utilise GoatCounter, un compteur de visites sans cookie, qui ne garde ni votre adresse IP ni rien qui permette de vous reconnaître.</p>
 <p class="legende">Mise à jour : décembre 2026</p>
 </div>''')
 
