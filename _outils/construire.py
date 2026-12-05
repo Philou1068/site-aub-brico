@@ -12,7 +12,7 @@ SITE = sys.argv[1]
 # Mise en ligne : MISE_EN_LIGNE=1 python3 _outils/construire.py . -> sans bandeau de test, ouvert aux moteurs, robots.txt + CNAME
 MISE_EN_LIGNE = os.environ.get("MISE_EN_LIGNE") == "1"
 DOMAINE = "www.aub-brico-multiservices.fr"
-WEB3FORMS_CLE = ""  # clé « Access Key » de Web3Forms (créée avec le Gmail de Philippe, tâche T13) ; vide = formulaire de démonstration
+WEB3FORMS_CLE = "70844344-6dcf-42e6-bd7b-6f38d8d087bf" if MISE_EN_LIGNE else ""  # clé publique (05/12) ; seule la version finale envoie de vrais mails
 BANDEAU = ""  # bandeau de test retiré le 05/12 (les boutons de saison sont sur l'accueil)
 FORM_DEBUT = (f'<form action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="{WEB3FORMS_CLE}">'
               f'<input type="hidden" name="subject" value="Demande de devis depuis le site"><input type="hidden" name="from_name" value="Site AUB\'Brico Multiservices">'
