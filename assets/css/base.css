@@ -352,3 +352,12 @@ section[id]{scroll-margin-top:150px}
 .lien-fb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;flex:0 0 auto}
 .lien-fb:hover{filter:brightness(1.1)}
 .pied a svg{vertical-align:-5px;margin-right:4px}
+.autres-saisons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--trait,#ddd)}
+.autres-saisons span{font-weight:600;margin-right:4px}
+.autres-saisons button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--trait,#ccc);background:#fff;color:var(--texte,#222);font:inherit;font-size:16px;cursor:pointer}
+.autres-saisons button img{width:18px;height:18px}
+.autres-saisons button[aria-pressed="true"]{background:var(--accent,#333);color:#fff;border-color:var(--accent,#333)}
+.autres-saisons i{display:inline-block;width:18px;height:18px;background:center/contain no-repeat}
+.autres-saisons .ico-hiver{background-image:url(../img/saisons/hiver.svg)}.autres-saisons .ico-printemps{background-image:url(../img/saisons/printemps.svg)}.autres-saisons .ico-ete{background-image:url(../img/saisons/ete.svg)}.autres-saisons .ico-automne{background-image:url(../img/saisons/automne.svg)}
+.autres-saisons button[aria-pressed="true"] i{filter:brightness(0) invert(1)}
+.moment .autres-saisons{grid-column:1/-1}

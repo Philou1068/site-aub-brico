@@ -52,6 +52,16 @@
     });
   }
 
+  /* Accueil : voir les autres saisons (rien n'est gardé : les autres pages et un rechargement reviennent à la vraie saison) */
+  var autres=document.getElementById('autres-saisons');
+  if(autres){
+    autres.querySelectorAll('[data-voir-saison]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-voir-saison')===sm))});
+    autres.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;var s=b.getAttribute('data-voir-saison');
+      appliquerSaison(s,s===sm?MOIS[m]:'Exemple');montrerConseil(s===sm?m:MOIS_EXEMPLE[s]);
+    });
+  }
+
   /* Calculette du crédit d'impôt */
   var ct=document.getElementById('calc-type'),cp=document.getElementById('calc-prix'),cr=document.getElementById('calc-resultat');
   if(cp&&cr){
