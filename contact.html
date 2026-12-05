@@ -72,12 +72,12 @@
       <!-- VERSION DE TEST : ce formulaire n'envoie rien.
            À la mise en ligne, « action » pointera vers le service de formulaire choisi (tâche T13 : Web3Forms, Formspree…),
            qui transmet le message par e-mail à Philippe. La case « pot-de-miel » ci-dessous piège les robots. -->
-      <form action="merci.html" method="get">
+      <form action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="70844344-6dcf-42e6-bd7b-6f38d8d087bf"><input type="hidden" name="subject" value="Demande de devis depuis le site"><input type="hidden" name="from_name" value="Site AUB'Brico Multiservices"><input type="hidden" name="redirect" value="https://www.aub-brico-multiservices.fr/merci.html">
         <div class="champ"><label for="nom">Votre nom <span class="aide">(obligatoire)</span></label><input id="nom" name="nom" autocomplete="name" required></div>
         <div class="champ"><label for="tel">Votre téléphone <span class="aide">(obligatoire)</span></label><input id="tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>
         <div class="champ"><label for="email">Votre e-mail <span class="aide">(si vous préférez une réponse écrite)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
         <div class="champ"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Par exemple : une haie de 20 m à tailler à Rosières"></textarea></div>
-        <div class="pot-de-miel" aria-hidden="true"><label for="site_web">Ne pas remplir cette case</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <div class="pot-de-miel" aria-hidden="true"><label for="site_web">Ne pas remplir cette case</label><input id="site_web" name="botcheck" tabindex="-1" autocomplete="off"></div>
         <button class="bouton" type="submit" style="width:100%">Envoyer ma demande</button>
         <p class="mention-rgpd">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni utilisées pour de la publicité. En savoir plus : <a href="mentions-legales.html#donnees">mentions légales et données personnelles</a>.</p>
       </form>
