@@ -361,3 +361,4 @@ section[id]{scroll-margin-top:150px}
 .autres-saisons .ico-hiver{background-image:url(../img/saisons/hiver.svg)}.autres-saisons .ico-printemps{background-image:url(../img/saisons/printemps.svg)}.autres-saisons .ico-ete{background-image:url(../img/saisons/ete.svg)}.autres-saisons .ico-automne{background-image:url(../img/saisons/automne.svg)}
 .autres-saisons button[aria-pressed="true"] i{filter:brightness(0) invert(1)}
 .moment .autres-saisons{grid-column:1/-1}
+.avis-google{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
