@@ -114,8 +114,11 @@ CONSEIL_PHOTO = {2: "assets/img/galerie/045-exterieurs.webp", 3: "assets/img/rea
                  4: "assets/img/galerie/018-exterieurs.webp", 5: "assets/img/real/lauriers4.webp",
                  6: "assets/img/galerie/033-exterieurs.webp", 7: "assets/img/galerie/021-exterieurs.webp",
                  8: "assets/img/galerie/034-exterieurs.webp"}
+# Texte de chaque photo pour Google et les lecteurs d'écran
+CONSEIL_ALT = {2: "Grande pelouse tondue", 3: "Tonte d'un grand terrain au tracteur-tondeuse", 4: "Massif replanté",
+               5: "Haie de lauriers taillée", 6: "Parc entretenu", 7: "Massif fleuri", 8: "Pelouse et allée d'un grand jardin, tuyau d'arrosage"}
 def conseil_img(m, cls=""):
-    return f'<img src="{CONSEIL_PHOTO[m]}" alt="">' if m in CONSEIL_PHOTO else ""
+    return f'<img src="{CONSEIL_PHOTO[m]}" alt="{CONSEIL_ALT[m]}">' if m in CONSEIL_PHOTO else ""
 SAISON_NOM = {"hiver": "Hiver", "printemps": "Printemps", "ete": "Été", "automne": "Automne"}
 
 def conseils_accueil():
@@ -133,6 +136,8 @@ def conseils_page():
         out += f'<div class="saison-conseils s-{s}"><h2 class="conseil-saison">{SAISON_NOM[s]}</h2><div class="liste-conseils">{cartes}</div></div>'
     return out
 
+PAS_DANS_GOOGLE = ("merci.html", "404.html")  # pages qu'on ne montre pas dans les résultats de Google
+
 def page(fichier, titre, description, corps, actif=None, racine="", extra_tete=""):
     actif = actif or fichier
     r = racine  # préfixe des liens ("" partout, "/" pour la page 404)
@@ -148,7 +153,7 @@ def page(fichier, titre, description, corps, actif=None, racine="", extra_tete="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
 <meta name="description" content="{description}">
-{ROBOTS_META}{COMPTEUR}<link rel="icon" href="{r}assets/img/embleme-64.png">
+{ROBOTS_META if not (MISE_EN_LIGNE and fichier in PAS_DANS_GOOGLE) else '<meta name="robots" content="noindex">\n'}{"" if fichier in PAS_DANS_GOOGLE else f'<link rel="canonical" href="https://{DOMAINE}/{fichier if fichier != "index.html" else ""}">\n'}{COMPTEUR}<link rel="icon" href="{r}assets/img/embleme-64.png">
 <link rel="apple-touch-icon" href="{r}assets/img/icone-180.png">
 <!-- Aperçu quand on partage le lien (SMS, Facebook, WhatsApp) -->
 <meta property="og:type" content="website">
@@ -232,15 +237,21 @@ def galerie(photos, dossier):
         for f, alt, leg in photos) + "</div>"
 
 # ---------------------------------------------------------------- 1. Accueil
+# Communes desservies (page Zone d'intervention et carte d'identité Google)
+COMMUNES = ["Saint-Léger-près-Troyes", "Troyes", "Saint-André-les-Vergers", "Rosières-près-Troyes", "Bréviandes",
+            "Saint-Julien-les-Villas", "Buchères", "Saint-Germain", "Isle-Aumont", "Moussey", "Villemereuil",
+            "Saint-Thibault", "Laines-aux-Bois", "Verrières", "Clérey", "La Rivière-de-Corps", "Sainte-Savine", "Torvilliers"]
 JSONLD = f'''<script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"AUB'Brico Multiservices",
-"founder":"Philippe Noble","telephone":"+33673846069","url":"https://www.aub-brico-multiservices.fr/","sameAs":["https://www.facebook.com/share/19KHFTnawe/"],
+"founder":"Philippe Noble","telephone":"+33673846069","url":"https://www.aub-brico-multiservices.fr/","sameAs":["https://www.facebook.com/share/19KHFTnawe/","https://g.page/r/CeiAS1CyqzwJEBM"],
 "address":{{"@type":"PostalAddress","streetAddress":"3, chemin d'Herbigny","postalCode":"10800","addressLocality":"Saint-Léger-près-Troyes","addressCountry":"FR"}},
-"areaServed":"Troyes et 50 km autour","email":"philippenoble68@gmail.com","description":"Entretien de jardin et petit bricolage à domicile, services à la personne."}}
+"areaServed":[{", ".join('{"@type":"City","name":"' + c + '"}' for c in COMMUNES)}],"email":"philippenoble68@gmail.com",
+"logo":"https://www.aub-brico-multiservices.fr/assets/img/logo-512.png","image":"https://www.aub-brico-multiservices.fr/assets/img/partage.jpg",
+"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"}}],"description":"Entretien de jardin et petit bricolage à domicile, services à la personne."}}
 </script>
 '''
-page("index.html", "Jardin et petit bricolage autour de Troyes – AUB'Brico Multiservices",
-"Philippe Noble entretient votre jardin et fait vos petits travaux à domicile autour de Troyes. Services à la personne : 50 % de crédit d'impôt sur l'entretien du jardin.",
+page("index.html", "Jardin et petit bricolage à Troyes – AUB'Brico Multiservices",
+"Philippe Noble entretient votre jardin et fait vos petits travaux à domicile autour de Troyes. Services à la personne : 50 % de crédit d'impôt sur le jardin.",
 f'''<div class="wrap une">
   <div>
     <p class="date" id="saison-date">Décembre</p>
@@ -249,7 +260,7 @@ f'''<div class="wrap une">
     <p class="chapeau">Je suis Philippe Noble. Haie qui déborde, meuble à monter, fuite, gouttière bouchée : vous m'appelez, je trouve la solution. Je fais moi-même, ou je vous envoie un professionnel de confiance. <a href="zone-intervention.html">À Troyes et à 50 km autour</a>.</p>
     {dispo()}
   </div>
-  <figure><img id="saison-photo" src="assets/img/haie-cypres.webp" alt=""><figcaption id="saison-legende">Taille d'une haie de cyprès et de thuyas.</figcaption></figure>
+  <figure><img id="saison-photo" src="assets/img/haie-cypres.webp" alt="Taille d'une haie de cyprès et de thuyas"><figcaption id="saison-legende">Taille d'une haie de cyprès et de thuyas.</figcaption></figure>
 </div>
 
 <div class="wrap"><div class="moment">
@@ -269,8 +280,8 @@ f'''<div class="wrap une">
 <section class="wrap">
   <h2>Toute l'année, deux métiers</h2>
   <div class="cartes">
-    <a class="carte" href="exterieurs.html" style="text-decoration:none;color:inherit"><img src="assets/img/pelouse.webp" alt=""><div><h3>Jardin et extérieurs</h3><p>Tonte, taille de haies, débroussaillage, entretien des massifs, plantations.</p><span class="lien-fort">Voir le jardin →</span></div></a>
-    <a class="carte" href="interieurs.html" style="text-decoration:none;color:inherit"><img src="assets/img/cuisine.webp" alt=""><div><h3>Petit bricolage</h3><p>Montage de meubles, pose d'étagères et de luminaires, petites réparations.</p><span class="lien-fort">Voir le bricolage →</span></div></a>
+    <a class="carte" href="exterieurs.html" style="text-decoration:none;color:inherit"><img src="assets/img/pelouse.webp" alt="Pelouse tondue et entretenue"><div><h3>Jardin et extérieurs</h3><p>Tonte, taille de haies, débroussaillage, entretien des massifs, plantations.</p><span class="lien-fort">Voir le jardin →</span></div></a>
+    <a class="carte" href="interieurs.html" style="text-decoration:none;color:inherit"><img src="assets/img/cuisine.webp" alt="Plan de travail et crédence de cuisine rénovés"><div><h3>Petit bricolage</h3><p>Montage de meubles, pose d'étagères et de luminaires, petites réparations.</p><span class="lien-fort">Voir le bricolage →</span></div></a>
   </div>
 </section>
 
@@ -306,9 +317,9 @@ f'''<div class="wrap une">
       <p class="legende">Nettoyage d'un perron en pierre, avec protection hydrofuge.</p>
     </div>
     <ul class="liste-real">
-      <li><img src="assets/img/real/cypres3.webp" alt=""><span>Taille d'une haie de cyprès et de thuyas</span></li>
-      <li><img src="assets/img/real/cloture6.webp" alt=""><span>Pose d'une clôture en grillage souple</span></li>
-      <li><img src="assets/img/real/lauriers4.webp" alt=""><span>Taille d'une haie de lauriers</span></li>
+      <li><img src="assets/img/real/cypres3.webp" alt="Haie de cyprès et de thuyas taillée"><span>Taille d'une haie de cyprès et de thuyas</span></li>
+      <li><img src="assets/img/real/cloture6.webp" alt="Clôture en grillage souple posée"><span>Pose d'une clôture en grillage souple</span></li>
+      <li><img src="assets/img/real/lauriers4.webp" alt="Haie de lauriers taillée"><span>Taille d'une haie de lauriers</span></li>
       <li style="grid-template-columns:1fr"><a class="lien-fort" href="realisations.html">Toutes les réalisations →</a></li>
     </ul>
   </div>
@@ -342,8 +353,8 @@ EXT_AUTRES = [("017-exterieurs.webp", "Pose d'une clôture en bois", 1),
               ("043-exterieurs.webp", "Brise-vue en bois le long d'une allée", 1),
               ("009-exterieurs.webp", "Escalier extérieur nettoyé", 1),
               ("010-exterieurs.webp", "Escalier en pierre nettoyé", 1)]
-page("exterieurs.html", "Entretien de jardin et taille de haies à Troyes – AUB'Brico Multiservices",
-"Tonte, taille de haies, débroussaillage, désherbage, plantations : Philippe Noble entretient votre jardin autour de Troyes. Services à la personne : 50 % de crédit d'impôt et avance immédiate.",
+page("exterieurs.html", "Entretien de jardin et taille de haies à Troyes – AUB'Brico",
+"Tonte, taille de haies, débroussaillage, désherbage : Philippe Noble entretient votre jardin autour de Troyes, avec 50 % de crédit d'impôt.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Jardin et extérieurs</p>
   <h1>Jardin et extérieurs</h1>
@@ -406,7 +417,7 @@ f'''<div class="wrap titre-page">
 INT = [("007-interieurs.webp", "Cuisine après travaux", 1), ("014-interieurs.webp", "Coin cuisine avec crédence en carreaux", 1),
        ("015-interieurs.webp", "Chambre rafraîchie", 1), ("002-interieurs.webp", "Pièce de vie après rénovation", 1),
        ("006-interieurs.webp", "Sol posé dans un grand séjour", 1), ("001-interieurs.webp", "Douche carrelée", 1)]
-page("interieurs.html", "Petits travaux et bricolage à domicile à Troyes – AUB'Brico Multiservices",
+page("interieurs.html", "Petits travaux et bricolage à domicile à Troyes – AUB'Brico",
 "Montage de meubles, pose d'étagères et de luminaires, petites réparations : Philippe Noble fait vos petits travaux à domicile autour de Troyes.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Petit bricolage</p>
@@ -443,8 +454,8 @@ f'''<div class="wrap titre-page">
 ''', actif="interieurs.html")
 
 # ---------------------------------------------------------------- 4. Qui suis-je
-page("qui-suis-je.html", "Philippe Noble, artisan à Saint-Léger-près-Troyes – AUB'Brico Multiservices",
-"Qui je suis, comment je travaille et ce que vous pouvez attendre de moi.",
+page("qui-suis-je.html", "Philippe Noble, artisan près de Troyes – AUB'Brico",
+"Philippe Noble, artisan à Saint-Léger-près-Troyes : mon parcours, ma façon de travailler et ce que vous pouvez attendre de moi, au jardin comme à la maison.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Qui suis-je</p>
   <h1>Qui suis-je ?</h1>
@@ -484,7 +495,7 @@ def chantier(titre, photos, note="", composee=False):
     if composee:  # 1re photo en haut sur toute la largeur, puis deux colonnes
         g = g.replace('<div class="galerie">', '<div class="galerie composee">', 1)
     return f'<div class="chantier"><h3>{titre}</h3>{note}' + g + "</div>"
-page("realisations.html", "Réalisations avant / après – AUB'Brico Multiservices",
+page("realisations.html", "Réalisations avant / après à Troyes – AUB'Brico",
 "Haies, clôtures, nettoyages, intérieurs : quelques chantiers réalisés par Philippe Noble autour de Troyes, en photos.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Réalisations</p>
@@ -512,8 +523,8 @@ f'''<div class="wrap titre-page">
 ''', actif="realisations.html")
 
 # ---------------------------------------------------------------- 6. Contact
-page("contact.html", "Contact et devis gratuit – AUB'Brico Multiservices, Saint-Léger-près-Troyes",
-"Appelez Philippe Noble au 06 73 84 60 69 ou envoyez un message pour un devis gratuit.",
+page("contact.html", "Contact et devis gratuit à Troyes – AUB'Brico",
+"Appelez Philippe Noble au 06 73 84 60 69 ou envoyez votre demande en ligne : devis gratuit, rappel sous 24 h, à Troyes et 50 km autour.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Contact</p>
   <h1>Me contacter</h1>
@@ -567,8 +578,8 @@ f'''<div class="wrap titre-page"><h1>Merci, votre demande est envoyée</h1>
 <p><a class="bouton secondaire" href="index.html">Revenir à l'accueil</a></p></div>''')
 
 # ---------------------------------------------------------------- 7. Mentions légales
-page("mentions-legales.html", "Mentions légales et données personnelles – AUB'Brico Multiservices",
-"Mentions légales, hébergeur, protection de vos données personnelles et cookies.",
+page("mentions-legales.html", "Mentions légales et données personnelles – AUB'Brico",
+"Mentions légales du site AUB'Brico Multiservices : éditeur, hébergeur, protection de vos données personnelles et cookies.",
 f'''<div class="wrap titre-page"><p class="fil"><a href="index.html">Accueil</a> › Mentions légales</p><h1>Mentions légales et données personnelles</h1></div>
 <div class="wrap texte-long">
 <h2>Éditeur du site</h2>
@@ -624,7 +635,7 @@ f'''<div class="wrap titre-page"><h1>Cette page n'existe pas ou a déménagé</h
 }})();
 </script>''', racine="/")
 
-page("conseils.html", "Conseils de saison pour votre jardin et votre maison – AUB'Brico Multiservices",
+page("conseils.html", "Conseils de saison pour jardin et maison – AUB'Brico",
 "Les conseils de Philippe Noble, artisan autour de Troyes : quoi faire au jardin et à la maison selon la saison.",
 f'''<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Conseils</p>
@@ -641,8 +652,8 @@ f'''<div class="wrap titre-page">
 
 
 # ---------------------------------------------------------------- Crédit d'impôt (page détaillée) — jardin seulement (Philippe, 01/12)
-page("credit-impot.html", "Crédit d'impôt de 50 % pour l'entretien du jardin à Troyes – AUB'Brico Multiservices",
-"Entretien de jardin à domicile : 50 % de crédit d'impôt et avance immédiate avec la coopérative PASAP. Qui y a droit, plafonds, démarches : tout expliqué simplement.",
+page("credit-impot.html", "Crédit d'impôt 50 % jardin à Troyes – AUB'Brico",
+"Entretien de jardin à domicile : 50 % de crédit d'impôt et avance immédiate avec la coopérative PASAP. Qui y a droit, plafonds, démarches expliqués simplement.",
 f"""<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Crédit d'impôt</p>
   <h1>50 % de crédit d'impôt sur l'entretien de votre jardin</h1>
@@ -683,10 +694,8 @@ f"""<div class="wrap titre-page">
 """)
 
 # ---------------------------------------------------------------- Zone d'intervention
-COMMUNES = ["Saint-Léger-près-Troyes", "Troyes", "Saint-André-les-Vergers", "Rosières-près-Troyes", "Bréviandes",
-            "Saint-Julien-les-Villas", "Buchères", "Saint-Germain", "Isle-Aumont", "Moussey", "Villemereuil",
-            "Saint-Thibault", "Laines-aux-Bois", "Verrières", "Clérey", "La Rivière-de-Corps", "Sainte-Savine", "Torvilliers"]
-page("zone-intervention.html", "Jardinier et bricoleur autour de Troyes : communes desservies – AUB'Brico Multiservices",
+# (liste déplacée plus haut, avant la carte d'identité Google)
+page("zone-intervention.html", "Communes desservies autour de Troyes – AUB'Brico",
 "Philippe Noble intervient à Troyes et dans un rayon de 50 km pour l'entretien de jardin et les travaux intérieurs.",
 f"""<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Zone d'intervention</p>
@@ -711,7 +720,7 @@ f"""<div class="wrap titre-page">
 """)
 
 # ---------------------------------------------------------------- Professionnels (validée par Philippe le 03/12/2026)
-page("professionnels.html", "Petits travaux et entretien pour les professionnels à Troyes – AUB'Brico Multiservices",
+page("professionnels.html", "Petits travaux pour professionnels à Troyes – AUB'Brico",
 "SCI, bailleurs, hôtels, restaurants, commerces : petits travaux intérieurs et entretien des extérieurs autour de Troyes. Un seul interlocuteur, devis gratuit.",
 f"""<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Professionnels</p>
@@ -763,7 +772,7 @@ import json as _json, re as _re
 FAQ_JSON = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a)}}
     for q, a in FAQ if "a-completer" not in a]}, ensure_ascii=False)
-page("questions-frequentes.html", "Questions fréquentes : devis, délais, crédit d'impôt – AUB'Brico Multiservices",
+page("questions-frequentes.html", "Questions fréquentes : devis, crédit d'impôt – AUB'Brico",
 "Devis gratuit, délais, déchets verts, paiement, crédit d'impôt : les réponses de Philippe Noble aux questions qu'on lui pose le plus souvent.",
 f"""<div class="wrap titre-page">
   <p class="fil"><a href="index.html">Accueil</a> › Questions fréquentes</p>
