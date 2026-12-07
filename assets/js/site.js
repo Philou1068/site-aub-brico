@@ -20,7 +20,7 @@
   function appliquerSaison(s,etiquette){
     var d=SAISONS[s];document.body.setAttribute('data-saison',s);
     txt('saison-date',etiquette);txt('saison-mot-texte',d.mot);txt('saison-titre-texte',d.titre);
-    var p=document.getElementById('saison-photo');if(p){p.src=d.photo;txt('saison-legende',d.leg)}
+    var p=document.getElementById('saison-photo');if(p){p.src=d.photo;p.alt=d.leg.replace(/\.$/,'');txt('saison-legende',d.leg)}
     var ul=document.getElementById('saison-taches');
     if(ul){ul.innerHTML='';d.taches.forEach(function(t){var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=t[0];sp.textContent=t[1];li.appendChild(b);li.appendChild(sp);ul.appendChild(li)})}
     document.querySelectorAll('[data-voir-saison]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-voir-saison')===s))});
